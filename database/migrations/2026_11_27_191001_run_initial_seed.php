@@ -1,24 +1,17 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-  public function up(): void
-{
-    \Illuminate\Support\Facades\Artisan::call('db:seed', ['--force' => true]);
-}
-
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
+    public function up(): void
     {
-        //
+        try {
+            \Illuminate\Support\Facades\Artisan::call('db:seed', ['--force' => true]);
+        } catch (\Throwable $e) {
+            throw new \RuntimeException('SEED ERROR: ' . $e->getMessage());
+        }
     }
+
+    public function down(): void {}
 };
