@@ -24,10 +24,10 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
-        // User::factory()->count(10)->create();
-        // children::factory()->count(10)->create();
-        // categories::factory()->count(10)->create();
-        // articles::factory()->count(10)->create();
+        User::factory()->count(10)->create();
+        children::factory()->count(10)->create();
+        categories::factory()->count(10)->create();
+        articles::factory()->count(10)->create();
         $this->call([
             userseed::class,
         ]);
