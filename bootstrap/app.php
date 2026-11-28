@@ -14,13 +14,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
         $middleware->alias([
-        'is.admin'=>isadmin::class,
-        'admission'=>childsession::class,
+            'is.admin' => isadmin::class,
+            'admission' => childsession::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
-        fn($request, $exception) => $request->is('api/*') || $request->expectsJson();
-    })->create();
+        $exceptions->shouldRenderJsonWhen(
+            fn ($request, $exception) =>
+                $request->is('api/*') || $request->expectsJson()
+        );
+    })
+    ->create();
